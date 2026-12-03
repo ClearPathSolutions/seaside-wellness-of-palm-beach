@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import MapEmbed from "@/components/MapEmbed";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 import { pageMeta, smartTitle } from "@/lib/seo";
@@ -84,6 +85,8 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
+
+              <CorrespondenceDisclaimer variant="full" headingLevel={2} />
 
               {/* Click-to-load: the Google embed used to load on arrival,
                   setting Google cookies on the page where people type health

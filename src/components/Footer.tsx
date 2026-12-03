@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
 import { site } from "@/lib/site";
+import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 import { VERIFY_INSURANCE_HREF } from "@/lib/routing";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
 
@@ -128,6 +129,11 @@ export default function Footer() {
               </nav>
             ))}
           </div>
+        </div>
+
+        {/* Correspondence disclaimer — sits under the phone / email / address block above */}
+        <div className="mt-12 border-t border-cream/10 pt-8">
+          <CorrespondenceDisclaimer variant="compact" headingLevel={2} className="max-w-5xl" />
         </div>
 
         {/* Accreditations */}
