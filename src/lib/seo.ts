@@ -152,3 +152,20 @@ export function breadcrumbJsonLd(crumbs: { label: string; href?: string }[]) {
     })),
   };
 }
+
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const BLOG_TITLE_MAX = 60;
+
+/**
+ * Finished <title> for a blog post (also og:title): the post's metaTitle when
+ * set, else the H1. Any brand already on it is stripped, then " | Seaside
+ * Wellness" is added only if the result stays within 60 chars. Never
+ * truncated, never "…". Use as an absolute title.
+ */
+export function blogPostTitle(h1: string, seoTitle?: string | null): string {
+  const base = (seoTitle?.trim() || h1)
+    .replace(/\s*[|–—-]\s*Seaside Wellness( of Palm Beach)?\s*$/i, "")
+    .trim();
+  const withBrand = `${base} | ${site.name}`;
+  return withBrand.length <= BLOG_TITLE_MAX ? withBrand : base;
+}

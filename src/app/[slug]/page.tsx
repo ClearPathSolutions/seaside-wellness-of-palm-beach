@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { posts, getPost } from "@/data/posts";
 import { site } from "@/lib/site";
-import { ogBase } from "@/lib/seo";
+import { blogPostTitle, ogBase } from "@/lib/seo";
 import { canonicalPath } from "@/lib/routing";
 import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
@@ -27,8 +27,9 @@ export async function generateMetadata({
   const p = getPost(slug);
   if (!p) return {};
   return {
-    // metaTitle is the SERP-length variant; the full headline stays as the h1.
-    title: p.metaTitle ?? p.title,
+    // metaTitle (SERP-length variant) else the H1, brand only within 60 chars
+    // (ClickUp 1dfjb8tm5yn). The full headline stays as the h1.
+    title: { absolute: blogPostTitle(p.title, p.metaTitle) },
     description: p.excerpt,
     alternates: { canonical: canonicalPath(`/${p.slug}`) },
     openGraph: {
@@ -38,7 +39,7 @@ export async function generateMetadata({
       ...ogBase,
       type: "article",
       url: canonicalPath(`/${p.slug}`),
-      title: p.title,
+      title: blogPostTitle(p.title, p.metaTitle),
       description: p.excerpt,
       publishedTime: p.date,
       images: [p.image],
