@@ -144,6 +144,9 @@
     margin-top: 2.2em;
     margin-bottom: 0.2em;
   }
+  /* Anchored sections (e.g. the ToS correspondence disclaimer the footer links
+     to) clear the sticky header, at the site-wide 8rem anchor offset. */
+  .prose-seaside h2[id] { scroll-margin-top: 8rem; }
   .prose-seaside h3 {
     font-size: 1.4rem;
     margin-top: 1.6em;

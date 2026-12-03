@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
 import { site } from "@/lib/site";
-import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 import { VERIFY_INSURANCE_HREF } from "@/lib/routing";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
 
@@ -131,9 +130,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Correspondence disclaimer — sits under the phone / email / address block above */}
-        <div className="mt-12 border-t border-cream/10 pt-8">
-          <CorrespondenceDisclaimer variant="compact" headingLevel={2} className="max-w-5xl" />
+        {/* Correspondence disclaimer — the full text lives in the Terms of Service */}
+        <div className="mt-12 border-t border-cream/10 pt-8 text-xs text-cream/70">
+          <Link
+            href="/terms-of-service#electronic-communications-disclaimer"
+            className="-my-1 inline-block py-1 underline underline-offset-2 hover:text-gold-300 transition-colors"
+          >
+            Electronic Communications &amp; Formal Correspondence Disclaimer
+          </Link>
         </div>
 
         {/* Accreditations */}
