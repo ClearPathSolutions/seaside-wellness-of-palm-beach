@@ -132,4 +132,14 @@ export const team: TeamMember[] = [
       "That experience continues to shape the way he leads today. He understands that recovery is not a one-time event, but a daily commitment to growth, purpose, and doing the next right thing. In his role, Steven is focused on creating a safe, well-run, and supportive environment where clients can begin treatment with conﬁdence. He is committed to helping both staff and clients stay grounded in the values that support lasting change, while ensuring the facility operates with consistency, care, and professionalism.",
     ],
   },
+  {
+    slug: "colin-maye",
+    name: "Colin Maye",
+    role: "Alumni Coordinator",
+    bio: [
+      "Colin Maye serves as the Alumni Coordinator at Seaside Wellness Palm Beach, where he is passionate about helping individuals navigate life beyond treatment and build a foundation for lasting recovery. Drawing from his own recovery journey, Colin understands that recovery extends far beyond completing treatment. It is about rediscovering oneself, building meaningful relationships, and learning to embrace life again.",
+      "His personal experiences have shaped his compassionate and empathetic approach to supporting others. Colin is committed to fostering a sense of connection, encouraging personal growth, and reminding individuals that they are never alone in their recovery journey. He finds great fulfillment in giving back and serving as a source of encouragement and support as individuals transition into the next chapter of their lives.",
+      "Outside of work, Colin enjoys staying active, going to the gym, and playing sports. These activities help him maintain balance, reconnect with the things that bring him joy, and continue growing personally. He believes that healing is not only about overcoming the past but also about rediscovering happiness, finding purpose, and embracing the opportunities that life in recovery has to offer.",
+    ],
+  },
 ];
